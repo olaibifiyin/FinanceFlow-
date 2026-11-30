@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Finance<span>Flow</span></h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="active"  data-view="dashboard">Dashboard</a>
+            <a href="#"  data-view="transactions">Transactions</a>
+            <a href="#"  data-view="income">Income</a>
+            <a href="#"  data-view="expenses">Expenses</a>
+            <a href="#"  data-view="settings">Settings</a>
+        </nav>
+    </aside>
+    <div class="main-area">
+        <div class="top-header">
+            <div class="header-left">
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your financial overview.</p>
+            </div>
+            <div class="header-right">
+                <span>My Account</span>
+            </div>
+        </div>
+        <main>
+            <section class="dashboard page-section" id="dashboard">
+                <h2>Overview</h2>
+                <p>Here is what is happening with your money.</p>
+                <div class="summary-cards">
+                    <div class="card balance-card">
+                        <h3>Account Balance</h3>
+                        <p id="balance">₦0.00</p>
+                        <span>Total available balance</span>
+                    </div>
+                    <div class="card income-card">
+                        <h3>Total Income</h3>
+                        <p id="income">₦0.00</p>
+                        <span>Money received</span>
+                    </div>
+                    <div class="card spent-card">
+                        <h3>Total Spent</h3>
+                        <p id="spent">₦0.00</p>
+                        <span>Money spent</span>
+                    </div>
+                </div>
+            </section>
+            <section class="transaction-form page-section" id="add-transaction">
+                <h2>Add Transaction</h2>
+                <form id="transactionForm">
+                    <label for="type">Transaction Type</label>
+                    <select id="type" required>
+                        <option value="">Select type</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                    <label for="description">Description</label>
+                    <input type="text" id="description"
+                        placeholder="Enter description" required>
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount"
+                        placeholder="Enter amount"
+                        min="0.01" step="0.01" required>
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Business">Business</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+                    <button type="submit">Add Transaction</button>
+                </form>
+            </section>
+            <section class="transactions page-section" id="transactions">
+                <div class="transaction-header">
+                    <h2>Recent Transactions</h2>
+                    <a href="#">View All</a>
+                </div>
+                <div id="transactionList">
+                    <p>No transactions yet.</p>
+                </div>
+            </section>
+            <section class="page-section" id="settings">
+                <h2>Settings</h2>
+                <p>Manage your FinanceFlow preferences here.</p>
+            </section>
+        </main>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
